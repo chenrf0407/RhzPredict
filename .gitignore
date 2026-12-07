@@ -1,0 +1,34 @@
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local configuration and logs
+.env
+.env.*
+*.log
+
+# Prediction outputs
+*.tsv
+
+# Local genotype data and test files.
+# The small bundled example tests/data/test.vcf.gz is intentionally tracked.
+*.vcf
+*.vcf.gz
+*.bcf
+!tests/data/test.vcf.gz
+tests/data/local/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

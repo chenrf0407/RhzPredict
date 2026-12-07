@@ -1,0 +1,15 @@
+{
+  "tool": "RhzPredict",
+  "model_file": "xgboost_rhz3.ubj",
+  "model_format": "XGBoost universal binary JSON (UBJ)",
+  "feature_source": "feature_names embedded in the XGBoost model",
+  "feature_naming": "chromosome_position",
+  "positive_class": 1,
+  "positive_label": "rhizome-present",
+  "negative_label": "rhizome-absent",
+  "classification_threshold": 0.5,
+  "missing_genotype_value": -1,
+  "genotype_dosage": "ALT allele count in biallelic diploid VCF records",
+  "reference_genome": "Oryza longistaminata T2T",
+  "xgboost_version_validated": "2.1.1"
+}

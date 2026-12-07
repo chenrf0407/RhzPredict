@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rhzpredict"
+version = "1.0.0"
+description = "XGBoost prediction of rhizome presence from T2T-aligned rice VCF data"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Rufeng chen" },
+]
+maintainers = [
+  { name = "Rufeng chen" },
+]
+keywords = ["rice", "rhizome", "genomic prediction"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+  "numpy>=1.24",
+  "xgboost>=2.1.1,<3",
+]
+
+[project.scripts]
+rhzpredict = "rhzpredict.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rhzpredict*"]
+
+[tool.setuptools.package-data]
+"rhzpredict.resources" = ["*.ubj", "*.json"]

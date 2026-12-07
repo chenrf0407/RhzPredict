@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use RhzPredict, please cite this software."
+title: "RhzPredict"
+version: "1.0.0"
+date-released: "2026-12-07"
+type: software
+authors:
+  - name: "Rufeng chen"
+abstract: "XGBoost-based prediction of rhizome presence from VCF data aligned to the Oryza longistaminata T2T reference genome."
+keywords:
+  - rice
+  - rhizome
+  - genomic prediction

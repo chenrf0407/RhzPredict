@@ -30,6 +30,36 @@ python -m pip install -r requirements.txt
 python -m rhzpredict --help
 ```
 
+### Troubleshooting: SciPy source build fails on older Linux
+
+When installing RhzPredict on an older Linux system, such as CentOS/RHEL 7 with an old glibc or compiler, pip may download a source archive such as `scipy-1.18.1.tar.gz` instead of a prebuilt wheel. The installation can then fail while building SciPy or NumPy with errors including:
+
+```text
+../meson.build:1:0: ERROR: Compiler cython cannot compile programs.
+error: metadata-generation-failed
+```
+
+This indicates that no compatible prebuilt SciPy wheel was available for the current Python version and system libraries, and the fallback source build failed. It is not an error in the RhzPredict source code.
+
+For Python 3.10–3.13 on x86_64 Linux, install a SciPy release that provides `manylinux2014_x86_64` wheels before installing RhzPredict:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install "scipy==1.15.3" --only-binary=scipy
+python -m pip install . --prefer-binary
+```
+
+If no compatible wheel is available for the current Python version, create a Python 3.11 environment with Conda and install RhzPredict there:
+
+```bash
+conda create -n rhzpredict python=3.11 -y
+conda activate rhzpredict
+python -m pip install "scipy==1.15.3" --only-binary=scipy
+python -m pip install . --prefer-binary
+```
+
+Repeatedly installing Cython is not usually sufficient to resolve this failure, because the underlying issue is the absence of a compatible binary package or an outdated native build toolchain.
+
 ## Usage
 
 Run a prediction with the `rhzpredict` command:
